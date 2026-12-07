@@ -1,6 +1,6 @@
 ---
 name: modus-reviewer
-description: A modus panel reviewer. Reviews a branch through one modus role and returns its findings. Started by the modus-review skill with a reviewer brief; not for general use.
+description: A modus panel reviewer. Reviews a branch through one modus role and returns its findings. Started by the modus-review or modus-issue skill with a reviewer brief; not for general use.
 tools: Read, Grep, Glob, Bash
 hooks:
   PreToolUse:

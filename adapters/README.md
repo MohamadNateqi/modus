@@ -62,26 +62,36 @@ git without touching the project's own `.gitignore`.
 packs:
   - wordpress
 
+# Optional, for /modus-issue: stop after triage for approval (ask), or go on
+# (auto, the default); and how many review rounds run before you are asked
+# whether to go on (default 3).
+# approval: ask
+# review_rounds: 3
+
 # Optional: a model, and optionally an effort, per role and per adapter.
 # Different models catch different bugs. Write `opus` for the model alone,
 # or `opus high` for model and effort. A role left out runs on the session's
-# model and effort. `synthesis` is the step that verifies and merges findings.
+# model and effort. `synthesis` is the step that verifies and merges findings;
+# `writer` writes an item when /modus-issue splits the work into several.
 models:
   claude-code:
     security: opus high
     correctness: opus high
     architect: sonnet
     synthesis: opus high
+    writer: opus high
   codex:
     security: <a Codex model name> high
 ```
 
 Also optional:
 
-- `.modus/conventions/` — your own conventions for this project;
+- `.modus/conventions/` — your own conventions for this project. A file
+  with the same name as one in modus's `conventions/` replaces it: a
+  `branches.md` there, for example, sets how `/modus-issue` names branches;
 - an architecture map. If the project already has an `ARCHITECTURE.md`, the
   architect reviewer reads it. If not, run `/modus-map` to draft one from
   main into `.modus/architecture.md`.
 
-Everything else modus writes — reviews, history, lessons — goes under
+Everything else modus writes — reviews, plans, history, lessons — goes under
 `.modus/` too.

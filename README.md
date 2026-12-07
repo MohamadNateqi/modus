@@ -58,6 +58,7 @@ optional; options, team setup and the config are in [adapters/](adapters/).
 | Task | Claude Code | Codex |
 |---|---|---|
 | Review the current branch | `/modus-review [base] [--goal "text"] [--issue n\|url\|file] [--pr n\|url] [--roles a,b \| --all] [--ask] [--for agent]` | `$modus-review` |
+| Address an issue, reviewed until clean | `/modus-issue <n\|url\|file> [--base ref] [--ask]` | `$modus-issue` |
 | Draft an architecture map from main | `/modus-map [ref]` | `$modus-map` |
 
 `base` and `ref` default to `origin/main`, then `main`.
@@ -89,7 +90,7 @@ optional; options, team setup and the config are in [adapters/](adapters/).
 Run it again after new commits and it reports only what is new, what came
 back, and a line for each finding still open.
 
-### Options
+### Review options
 
 | | |
 |---|---|
@@ -102,6 +103,27 @@ back, and a line for each finding still open.
 
 Reviews use the map when the project has no `ARCHITECTURE.md`.
 
+### What an issue run does
+
+1. **Reads the issue** and its comments with `gh`, and starts a branch for
+   it from the base. Your uncommitted work stops it rather than being
+   moved.
+2. **Triages** it: a feature, a bug fix or a refactor, which checks the
+   project has, and whether new tests are needed.
+3. **Plans** before any code: acceptance criteria from the issue, where
+   the code goes, and whether to do it in one go or as several items, one
+   after another.
+4. **Writes it test-first**, verifies it by running the project's tests and
+   checks, and commits on the branch.
+5. **Reviews and fixes in rounds**, each a full review judged against the
+   issue, not the plan, until a round has nothing left to fix, or three
+   rounds have run.
+6. **Asks you** only what is yours to decide: an issue that reads two ways
+   and a better approach at once; conflicts, deferrals, findings it thinks
+   are wrong and structural suggestions together, at the end.
+7. **Tells you it is done**: the branch, the last review, and the report in
+   `.modus/work/<branch>/`. It never pushes or opens a pull request.
+
 Everything modus keeps in a project — its config, reviews (one folder per
-branch, a round per run) and the map — lives in `.modus/`, which is never
-committed. How a project describes itself lives in that project, not here.
+branch, a round per run), plans and the map — lives in `.modus/`, which is
+never committed. How a project describes itself lives in that project, not here.

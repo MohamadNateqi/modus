@@ -1,6 +1,6 @@
 ---
 name: modus-synthesis
-description: The modus panel's synthesis step. Merges reviewers' findings, filters them against the branch ledger, verifies and ranks them, and returns the result. Started by the modus-review skill with a synthesis brief; not for general use.
+description: The modus panel's synthesis step. Merges reviewers' findings, filters them against the branch ledger, verifies and ranks them, and returns the result. Started by the modus-review or modus-issue skill with a synthesis brief; not for general use.
 tools: Read, Grep, Glob, Bash
 hooks:
   PreToolUse:

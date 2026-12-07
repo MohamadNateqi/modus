@@ -40,14 +40,18 @@ const FILES = {
   'claude-code': [
     { src: 'claude-code/skills/modus-review/SKILL.md', dest: ['.claude', 'skills/modus-review/SKILL.md'] },
     { src: 'claude-code/skills/modus-map/SKILL.md', dest: ['.claude', 'skills/modus-map/SKILL.md'] },
+    { src: 'claude-code/skills/modus-issue/SKILL.md', dest: ['.claude', 'skills/modus-issue/SKILL.md'] },
     { src: 'claude-code/agents/modus-reviewer.md', dest: ['.claude', 'agents/modus-reviewer.md'] },
     { src: 'claude-code/agents/modus-synthesis.md', dest: ['.claude', 'agents/modus-synthesis.md'] },
+    { src: 'claude-code/agents/modus-writer.md', dest: ['.claude', 'agents/modus-writer.md'] },
   ],
   codex: [
     { src: 'codex/skills/modus-review/SKILL.md', dest: ['.agents', 'skills/modus-review/SKILL.md'] },
     { src: 'codex/skills/modus-map/SKILL.md', dest: ['.agents', 'skills/modus-map/SKILL.md'] },
+    { src: 'codex/skills/modus-issue/SKILL.md', dest: ['.agents', 'skills/modus-issue/SKILL.md'] },
     { src: 'codex/agents/modus-reviewer.toml', dest: ['.codex', 'agents/modus-reviewer.toml'] },
     { src: 'codex/agents/modus-synthesis.toml', dest: ['.codex', 'agents/modus-synthesis.toml'] },
+    { src: 'codex/agents/modus-writer.toml', dest: ['.codex', 'agents/modus-writer.toml'] },
   ],
 };
 
@@ -235,10 +239,10 @@ function main() {
   }
 
   if (!args.uninstall && args.tools.includes('claude-code')) {
-    console.log('Claude Code: start a new session to load /modus-review and /modus-map. The read-only hook needs Node.js on the path.');
+    console.log('Claude Code: start a new session to load /modus-review, /modus-issue and /modus-map. The read-only hook needs Node.js on the path.');
   }
   if (!args.uninstall && args.tools.includes('codex')) {
-    console.log('Codex: start a new session; run them with $modus-review and $modus-map.');
+    console.log('Codex: start a new session; run them with $modus-review, $modus-issue and $modus-map.');
   }
   if (skipped) process.exitCode = 2;
 }

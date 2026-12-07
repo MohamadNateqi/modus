@@ -264,6 +264,9 @@ role × job, and most of each file is the same. Expected tasks to start:
   change where none exist.
 - **map** — a draft architecture map of the main branch, kept locally, for
   reviews to judge against when the project has no `ARCHITECTURE.md`.
+- **issue** — an issue taken to a reviewed branch: triage says whether it is
+  a feature, a bug fix or a refactor, that task's requirements hold, and the
+  pattern's review loop runs until a round has nothing left to fix.
 
 **Task, pattern, role.** Three questions, three files:
 
@@ -364,8 +367,11 @@ Given a task description, or a diff for a review, triage:
   way.
 
 The person picks per run with a command parameter (section 5.8). A project can
-change its own default. In either mode the proposal is written down and shown,
-so nothing changes silently (rule 9); auto only skips the wait. Auto never
+change its own default. The issue task (section 5.6) runs **auto** by
+default: the person handed over a written issue and asked for it to be done,
+and what is theirs to decide still stops the run. In either mode the proposal
+is written down and shown, so nothing changes silently (rule 9); auto only
+skips the wait. Auto never
 covers installing or configuring tooling, which always waits for a person
 (section 5.4).
 
@@ -451,7 +457,11 @@ pattern the plan can be short, but acceptance criteria are never skipped
   reports any change in its handoff, and the change goes back to the test
   writer.
 - **Testing mode** — which one, from section 5.7.
-- **Task split** — what each role does, and which steps can run in parallel.
+- **Task split** — what each role does, and which steps can run in parallel;
+  in the solo pattern, whether the work is one item or several done one
+  after another. One by default: a split adds handoffs, so it needs a reason
+  — independent parts, an order between them, or a change too large for one
+  context or one review.
 - **Placement** — where new code goes, and why there.
 - **Constraints** — what must not change.
 - **Measures** — which ones apply, at what threshold.
@@ -803,12 +813,15 @@ The folder keeps itself out of git (section 8.1).
 .modus/
   .gitignore        contains *, so the whole folder stays out of git
   config.yml        optional: packs turned on, default approval mode (5.9),
+                    review rounds before the person is asked to go on,
                     whether reviews read the PR and issues (rule 3),
                     models and effort per role (section 7), measure
                     thresholds, overrides of modus defaults
   conventions/      the person's conventions for this project
   reviews/          one folder per branch, with its ledger and decisions
                     (sections 8.1, 8.2)
+  work/             one folder per branch a writing task made: the issue,
+                    triage proposal, plan, handoffs and report
   lessons/          lessons not yet decided, one file per run (8.3)
   history/          one file per review round, one line per role, for
                     skipping roles that keep finding nothing (5.9)
@@ -876,6 +889,9 @@ notes/            background for maintainers; never loaded by a task
 ## 13. Build order
 
 Each stage is usable on its own and is evaluated before the next starts.
+Stage 3 started before stage 2 with its smallest part — the issue task, the
+solo pattern, test-first — since writing works without measures (section
+5.4) and says what it did not check. What needs measures waits for stage 2.
 
 1. **Review, end to end.** The review task. Roles: security, correctness,
    architect. Synthesis step. Panel pattern. Branch ledger for

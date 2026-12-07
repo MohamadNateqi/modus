@@ -66,7 +66,11 @@ the person has the one-line message from step 10.
         `review.md` rather than judging against them;
      1. **the issue** — what was asked for. The PR description and commit
         messages are then the author's account of the solution: use them to
-        see what the author meant to do, never to restate the goal;
+        see what the author meant to do, never to restate the goal. When a
+        writing pattern runs the review (`patterns/solo.md`), its plan is
+        the author's account too, and the issue it was planned from is
+        the issue here, even with no PR. The criteria of items the plan
+        has not reached yet are `left for later`, citing the plan;
      2. **the PR description**, else **the commit messages** — the author's
         own account;
      3. **the diff and the code** — when `gh` is missing, signed out or
@@ -181,6 +185,9 @@ the person has the one-line message from step 10.
 
    ## PR #130: <title>
    <body, verbatim>
+
+   ## Plan
+   <only when a writing pattern runs the review: the plan, verbatim>
    ```
 
 6. **Rebuild the ledger** from its sources, if step 2 allowed it (see **The
