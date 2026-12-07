@@ -78,7 +78,9 @@ not take a slot or cost a verification.
 
 4. **Surface conflicts.** When roles recommend incompatible fixes, put both
    under **Needs a decision**, side by side, each with its reason. Do not
-   pick one.
+   pick one, but end every item there with a short **Suggestion**: the
+   option you would take, and why, in a sentence or two. It is advice for
+   the person, never the decision.
 
    A finding its reviewer marked `needs a decision` (`methods/reviewing.md`,
    Fix) goes there too, in full, with both options. It is verified in step 5
@@ -189,7 +191,8 @@ If taken, moot: L-03.2, L-03.4 · carries over: L-03.3
 <conflicts, side by side; a finding whose fix has its own cost, in full, with
 both options; a fix that keeps needing fixes: keep patching it, or change it;
 and for a goal gap a reviewer would defer: finish it here, or defer it to a
-follow-up>
+follow-up. Each ends with:>
+**Suggestion:** <the option you would take, and why, in a sentence or two>
 
 ## New
 <findings in full, as methods/reviewing.md defines them; give each its new ledger id.
@@ -270,6 +273,8 @@ enforcement: <the enforcement line>
 - options: <each recommended fix, with the role that recommends it and its
   reason; for a fix with its own cost, the fix and leaving it, each with its
   cost>
+- suggestion: <the option you would take, and why; for the person, not to
+  act on>
 - blocks: <ids in To fix that depend on this decision, or none>
 
 ## To fix
