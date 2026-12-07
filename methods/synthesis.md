@@ -65,6 +65,13 @@ not take a slot or cost a verification.
    two rounds disagreeing, against the head SHA. Still there: **Still open**.
    Gone: it becomes **fixed**.
 
+   A finding in the code that fixed an earlier entry is about that fix: write
+   `in the fix for L-02.1` under its severity line. If it survives step 5 and
+   the ledger already holds a later entry in that same fix, the fix is being
+   patched instead of questioned: put the approach under **Needs a
+   decision** — keep patching it, or change it — citing every entry in it.
+   The original entry stays fixed.
+
    Two rounds that ran at the same time may each have added the same finding
    under its own id. When two entries have the same root cause, keep the one
    added first and mark the other `duplicate of` it.
@@ -72,6 +79,12 @@ not take a slot or cost a verification.
 4. **Surface conflicts.** When roles recommend incompatible fixes, put both
    under **Needs a decision**, side by side, each with its reason. Do not
    pick one.
+
+   A finding its reviewer marked `needs a decision` (`methods/reviewing.md`,
+   Fix) goes there too, in full, with both options. It is verified in step 5
+   like a New finding, gets a ledger id, and counts toward the cap. If its
+   fix costs nothing worth weighing against the problem, take the mark off
+   and treat it as an ordinary finding. An always-blocker never goes there.
 
 5. **Verify.** Try to disprove each remaining New and Came back finding:
    open the code, look for the guard clause, the caller that already
@@ -82,7 +95,10 @@ not take a slot or cost a verification.
      finding is about what the change commits the project to, so "nothing
      calls it today" does not disprove it; show that nothing gets harder;
    - **missing context** — the pattern is how the rest of the codebase does
-     it, or the code was not changed by this diff. "Not changed by this
+     it, or the code was not changed by this diff. A pattern found elsewhere
+     answers a finding that the code is unusual; it does not answer one that
+     the pattern's reason does not hold where this diff copied it, which
+     stands or falls on that reason. "Not changed by this
      diff" does not disprove a finding that the problem the change is meant
      to solve still shows up there (`methods/reviewing.md`, Scope); a part
      the round lists as left for later does. This never removes an
@@ -170,13 +186,15 @@ intent from: given by the person, or: issue #123 · PR #130, or: the author's ow
 If taken, moot: L-03.2, L-03.4 · carries over: L-03.3
 
 ## Needs a decision
-<conflicts, side by side; and for a goal gap a reviewer would defer: finish
-it here, or defer it to a follow-up>
+<conflicts, side by side; a finding whose fix has its own cost, in full, with
+both options; a fix that keeps needing fixes: keep patching it, or change it;
+and for a goal gap a reviewer would defer: finish it here, or defer it to a
+follow-up>
 
 ## New
 <findings in full, as methods/reviewing.md defines them; give each its new ledger id.
 Under a finding's severity line, add `moot if L-03.1 is taken` or `carries over`
-when step 7 marked it>
+when step 7 marked it, and `in the fix for L-02.1` when step 3 did>
 
 ## Came back
 <findings in full, with their existing ledger id>
@@ -249,7 +267,9 @@ enforcement: <the enforcement line>
 
 ## Needs a decision
 ### <id or ids> · <title>
-- options: <each recommended fix, with the role that recommends it and its reason>
+- options: <each recommended fix, with the role that recommends it and its
+  reason; for a fix with its own cost, the fix and leaving it, each with its
+  cost>
 - blocks: <ids in To fix that depend on this decision, or none>
 
 ## To fix
@@ -265,6 +285,7 @@ enforcement: <the enforcement line>
   condition to check at which `file:line`>
 - found by: <roles, with the models they ran on>
 - came back: <only for a finding that was fixed before and returned>
+- in the fix for: <L-02.1; only when step 3 marked it>
 - moot if: <L-03.1 is taken; only when step 7 marked it. A finding marked
   `carries over` has no such line: fix it either way>
 

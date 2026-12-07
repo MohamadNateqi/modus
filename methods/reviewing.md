@@ -227,6 +227,15 @@ where, the argument to pass. A two or three line patch when it is that small.
 For a judgement call, name the option you would take and say the other is
 defensible — do not present taste as a requirement.
 
+When the only fix has a real cost of its own — more work at runtime, a new
+moving part, code in a place it fits worse — whether to fix is a trade-off,
+and the person makes it. Keep the severity: it measures the problem, not the
+fix. Under **Fix**, name both options, the fix with its cost and leaving it
+with its cost, and write `needs a decision` under the severity line. Mark
+only a cost someone could reasonably weigh against the problem: every fix
+costs something, and a mark on every finding means nothing gets fixed. Never
+mark an always-blocker.
+
 ### When the goal is not reached
 
 A finding that the problem this change exists to solve still shows up — a

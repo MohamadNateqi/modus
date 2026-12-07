@@ -72,6 +72,10 @@ Then, for what the change adds:
   would the code look like this?
 - **Existing ways** — does it do something the codebase already does, a
   second way? Does it leave an old path alive beside the new one?
+- **Copied patterns** — following a pattern the codebase already uses does
+  not make it right here. A pattern is often a trade-off made for a reason
+  where it first appeared: check that the reason holds where the diff copies
+  it. Judge the copy; the original is outside the diff.
 - **Names** — does a new method, hook, option or constant reuse a name the
   codebase already uses for something else? Two meanings for one name, a few
   lines apart, make every reader check which one they are looking at. Do not
