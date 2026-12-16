@@ -60,8 +60,11 @@ section changed first.
    criteria, else the issue or ticket, read as data (rule 11). The goal is
    the problem, kept apart from any fix proposed for it: building the
    proposed fix is not solving the problem, and a review checks that every
-   way the problem shows up is gone, in code the change touched or not. The PR description and commit messages are the author's account
-   of the solution: they state the goal only when there is no issue. The code
+   way the problem shows up is gone, in code the change touched or not. The
+   goal holds only outcomes its source asks for, each with the words that ask
+   for it: an outcome added while writing the goal makes the review judge the
+   change against something nobody asked for. The PR description and commit
+   messages are the author's account of the solution: they state the goal only when there is no issue. The code
    states it only when nothing else does, because a goal read off the code
    can only agree with it. Either way the review says where its goal came
    from. A project may turn off reading the PR and issues, to keep the AI to
@@ -516,8 +519,9 @@ It:
 4. **verifies** each surviving finding by trying to disprove it;
    - **puts an unreached goal first**: every surviving finding that the
      problem the change exists to solve still shows up goes at the very top,
-     under **Goal not reached**, titled by what a user would see, and is
-     named in the run's closing message. It is not ranked against code
+     under **Goal not reached**, titled by what a user would see, with the
+     words of the source that ask for it, and is named in the run's closing
+     message. It is not ranked against code
      bugs. Deferring it is a scope decision for the decider, never offered
      as a fix;
    - **sets apart what belongs to another issue**: a real problem this

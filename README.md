@@ -69,7 +69,8 @@ optional; options, team setup and the config are in [adapters/](adapters/).
    Otherwise it reads the current branch's PR and the issues it
    names, with the GitHub CLI (`gh`). With no issue it uses the PR
    description or the commit messages, and with none of those, or no `gh`,
-   it infers the goal from the diff. The review says which it used.
+   it infers the goal from the diff. The review says which it used, and
+   quotes the words each part of the goal rests on.
 2. **Chooses reviewers** from what the change touches: **security** for
    input, auth, money and secrets; **correctness** for any change in
    behaviour, checked against the issue; **architect** for new structure,

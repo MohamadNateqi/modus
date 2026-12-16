@@ -136,6 +136,20 @@ not take a slot or cost a verification.
    the reviewer's title is in implementation terms, rewrite it and keep the
    cause in **What**.
 
+   First check each one against the source the goal was taken from — the
+   person's own words when they gave the goal, else the issue, else the
+   author's account (`intent.md`) — not only the goal paragraph: the
+   orchestrator wrote that paragraph, and it or a reviewer may have added an
+   outcome nobody asked for. Where the person gave the goal, an issue that
+   asks for more does not widen it. Quote in **What** the words the change falls short of. The same
+   problem reached by a path the source never named still counts; a different
+   outcome does not. The test: would whoever wrote the source say their
+   problem is not solved? A finding with no words behind it is not a goal
+   gap, whatever it is marked: it goes on to step 7 like any other. If the
+   goal paragraph itself holds such an outcome, say so in the result's first
+   lines, and judge by the source. A goal inferred from the diff has no words
+   to quote: judge by the paragraph, and say so in **What**.
+
    If a reviewer offered deferring the gap to a follow-up as a fix, take it
    out of the fix and put it under **Needs a decision**: finish it here, or
    defer it — the person's call. Never present it as one of the fixes.
@@ -143,11 +157,12 @@ not take a slot or cost a verification.
 7. **For a new issue.** Put every other surviving finding to the two tests in
    `methods/reviewing.md`, **When it belongs to another issue**, whether or
    not its reviewer marked it: this change did not cause it or make it worse,
-   and the goal is reached without fixing it. One that passes both goes under
-   **For a new issue**, with its ledger id and the status **separate**. Cite
-   the same problem at the base SHA; without that citation, or in doubt on
-   either test, it stays with this change's findings. A reviewer's mark that
-   fails a test comes off, and the finding is an ordinary one.
+   and the goal, as its source states it (step 6), is reached without fixing
+   it. One that passes both goes under **For a new issue**, with its ledger
+   id and the status **separate**. Cite the same problem at the base SHA;
+   without that citation, or in doubt on either test, it stays with this
+   change's findings. A reviewer's mark that fails a test comes off, and the
+   finding is an ordinary one.
 
    - Keep one only at `should-fix` or above, and `certain` or `likely`; the
      rest are counted under **Dropped**. An always-blocker is kept at any
@@ -295,7 +310,9 @@ enforcement: <the enforcement line>
 
 ## Goal not reached
 ### L-03.2 · should-fix · certain · <the symptom a user would see>
-<the same fields as To fix, below>
+- asked for: "<the source's words it falls short of>" (<issue #123>), or:
+  goal inferred from the diff
+<then the same fields as To fix, below>
 
 ## Rethink first
 ### L-03.1 · should-fix · likely · <title>

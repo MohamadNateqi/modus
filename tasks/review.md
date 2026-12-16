@@ -50,13 +50,27 @@ the person has the one-line message from step 10.
      solved, judged by the problem: every way it shows up is gone. Keep the
      problem apart from any fix proposed for it. An issue that names a fix
      proposes an approach; the problem is what made someone ask for it.
-     Record
-     a proposed fix separately as `proposed approach`, from the issue, the
+     Record a proposed fix separately as `proposed approach`, from the issue, the
      PR or the person's goal; it is not the goal, and a change that builds
-     it has not solved the problem unless the problem is gone. Also record
-     any part of the problem the PR says it leaves for later, with the
-     reference it gives, as `left for later`. Take the goal from the first of these that says what the change
-     is for, and record which one in `intent from`:
+     it has not solved the problem unless the problem is gone.
+
+     **The goal holds only what its source asks for.** For each outcome in
+     it, quote the words that ask for it, under `goal rests on` in
+     `intent.md` (step 5). An outcome with nothing to quote is yours, not
+     the source's: leave it out, or the review reports the change as failing
+     at something nobody asked for. "Every way it shows up" means the same
+     problem reached by other paths, which the source need not name; it does
+     not mean other outcomes. The test: would whoever wrote the source say
+     their problem is not solved? When the source can be read two ways, write
+     the goal its words support most plainly, and name the other reading in
+     one line at the top of `review.md`, so the person can settle it with
+     `--goal`. A goal inferred from the diff has no words to quote: write
+     `inferred from the diff` there instead.
+
+     Also record any part of the problem the PR says it leaves for later,
+     with the reference it gives, as `left for later`. Take the goal from
+     the first of these that says what the change is for, and record which
+     one in `intent from`:
      0. **the goal the person gave** with `--goal "<text>"` — they know what
         the branch is for better than any text found for it. Use their words
         as the goal, tidied only into a paragraph, and record `intent from:
@@ -172,6 +186,8 @@ the person has the one-line message from step 10.
    effort: <your effort>
    ---
    goal: <the goal paragraph>
+   goal rests on:
+   - <outcome> — "<the source's words>" (<issue #123, or its comment by whom>)
    proposed approach: <or none>
    left for later: <or none>
    from: issue #123 <url> · PR #130 <url>

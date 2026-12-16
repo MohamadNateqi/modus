@@ -247,7 +247,12 @@ mark an always-blocker.
 
 A finding that the problem this change exists to solve still shows up — a
 **goal gap** — is the first thing the reader needs to know, and it is easy
-to skim past. So:
+to skim past. So be sure it is one: what is missing must be something the
+source of the goal asks for. Your brief gives the source's words for each
+outcome. The same problem reached by a path the source never named is a goal
+gap; a different outcome is not, however reasonable it would be to want it.
+Ask whether whoever wrote that source would say their problem is not solved. If not, it is
+an ordinary finding, or a separate issue (below). For a real goal gap:
 
 - **Title it by the symptom** a user would see, in the issue's own words
   where you can. The cause goes in **What**.
@@ -256,7 +261,8 @@ to skim past. So:
   person makes it. You may mention it, once, as that decision, never as one
   of the fixes. Only the brief marks a part as left for later.
 - **Say it is a goal gap**, under the severity line, so synthesis can put it
-  first.
+  first, and quote in **What** the words it falls short of. When the goal was
+  inferred from the diff, say that instead of a quote.
 
 ### When it belongs to another issue
 
@@ -268,7 +274,8 @@ work the branch owes. A finding is a **separate issue** when both hold:
   (`git show <base>:<path>`), and the change made it no worse and no easier
   to reach.
 - **The goal is reached without fixing it.** Every way the problem in your
-  brief shows up can be gone while this one is still there.
+  brief shows up can be gone while this one is still there. Judge by what
+  the goal's source asks for, as for a goal gap.
 
 Where the code sits decides nothing. An old bug in a file the diff touches
 can be a separate issue; a caller the diff never touched, broken by this
