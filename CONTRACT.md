@@ -489,7 +489,8 @@ applied without that decision.
 Written for someone reading the report before they have seen the code. Every
 part is short and plain.
 
-- **Title, severity, confidence, citation.**
+- **Title, severity, confidence, citation.** In the review result the
+  finding's ledger id comes before its title, everywhere it is named.
 - **What** — what the code does, then what goes wrong, in a sentence or two.
   No walkthrough.
 - **Replicate** — the steps or conditions to see it happen, or "not

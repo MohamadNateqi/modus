@@ -276,12 +276,12 @@ the person has the one-line message from step 10.
     If a round ran alongside, add one line naming it. If the result has a
     **Goal not reached**, add a line for each, first, since whether the
     change solves its problem is what the person needs to know before
-    anything else: `Goal not reached: <symptom> (L-03.2)`. If it has a
+    anything else: `Goal not reached: L-03.2 · <symptom>`. If it has a
     **Rethink first**, add one line for it, since it is a decision only the
-    person can make: `Rethink first: <title> (L-03.1); 2 findings are moot if
+    person can make: `Rethink first: L-03.1 · <title>; 2 findings are moot if
     taken`. If its **For a new issue** holds a blocker, add a line for each,
     since nobody fixing this branch will fix it: `For a new issue, blocker:
-    <title> (L-03.5)`. The rest are only in the file.
+    L-03.5 · <title>`. The rest are only in the file.
 
     No summary, no counts, no findings in the chat; they are all in the file.
     Only when the review could not run at all — no diff, a question that

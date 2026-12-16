@@ -216,6 +216,15 @@ Saved by the orchestrator as `review.md`. Sections with nothing in them are
 left out. The result is for a person unless the brief says it is for an
 agent (below).
 
+**The id comes first, then the title**, wherever a finding is named: in its
+heading and in every one-line mention, in both forms of the result. The id is
+what the person uses to answer about a finding, so it is always in the same
+place. Reviewers hand findings over with a title alone; put the id in front:
+
+```markdown
+### L-03.1 · Invoice emails go to any address a visitor asks for
+```
+
 ```markdown
 # Review — <branch>, round <NN>
 
@@ -224,13 +233,16 @@ intent from: given by the person, or: issue #123 · PR #130, or: the author's ow
 <one line on anything not checked, and the enforcement line if instruction-only>
 
 ## Goal not reached
-<each goal gap in full, with its ledger id, titled by the symptom a user would see>
+### L-03.2 · <the symptom a user would see>
+<the rest of the goal gap, in full>
 
 ## Rethink first
-<the approach finding in full, with its ledger id; then one line each:>
+### L-03.1 · <title>
+<the rest of the approach finding, in full; then one line each:>
 If taken, moot: L-03.2, L-03.4 · carries over: L-03.3
 
 ## Needs a decision
+### <id or ids> · <title>
 <conflicts, side by side; a finding whose fix has its own cost, in full, with
 both options; a fix that keeps needing fixes: keep patching it, or change it;
 and for a goal gap a reviewer would defer: finish it here, or defer it to a
@@ -238,22 +250,25 @@ follow-up. Each ends with:>
 **Suggestion:** <the option you would take, and why, in a sentence or two>
 
 ## New
-<findings in full, as methods/reviewing.md defines them; give each its new ledger id.
+### L-03.3 · <title>
+<the rest of the finding, in full, as methods/reviewing.md defines it.
 Under a finding's severity line, add `moot if L-03.1 is taken` or `carries over`
 when step 8 marked it, and `in the fix for L-02.1` when step 3 did>
 
 ## Came back
-<findings in full, with their existing ledger id>
+### L-01.2 · <title>
+<the rest of the finding, in full, under its existing id>
 
 ## Still open
-- L-01.4 · should-fix · <title> · <file:line>
+- L-01.4 · <title> · should-fix · <file:line>
 
 ## For a new issue
 Real, but not caused by this change or needed for its goal. Suggested: open an
 issue for each, rather than fixing it on this branch.
-<findings in full, with their new ledger id and no PR comment; then one line
-for each from an earlier round:>
-- L-01.5 · should-fix · <title> · <file:line>
+### L-03.5 · <title>
+<the rest of the finding, in full, with no PR comment; then one line for each
+from an earlier round:>
+- L-01.5 · <title> · should-fix · <file:line>
 
 ## Dropped
 <n> by the caps, <n> by earlier decisions, <n> too small for a new issue.
@@ -309,13 +324,13 @@ enforcement: <the enforcement line>
 - Report back by ledger id: fixed, not reproduced, or not fixed and why.
 
 ## Goal not reached
-### L-03.2 · should-fix · certain · <the symptom a user would see>
+### L-03.2 · <the symptom a user would see> · should-fix · certain
 - asked for: "<the source's words it falls short of>" (<issue #123>), or:
   goal inferred from the diff
 <then the same fields as To fix, below>
 
 ## Rethink first
-### L-03.1 · should-fix · likely · <title>
+### L-03.1 · <title> · should-fix · likely
 - current approach: <what the change does, and where>
 - alternative: <what to do instead, with the `file:line` that shows it exists>
 - cost: <what the current approach costs that the alternative does not, and
@@ -333,7 +348,7 @@ enforcement: <the enforcement line>
 - blocks: <ids in To fix that depend on this decision, or none>
 
 ## To fix
-### L-03.1 · should-fix · likely · <title>
+### L-03.1 · <title> · should-fix · likely
 - where: `src/Export.php:40`; the same defect also at `src/Api.php:12`
 - problem: <what the code does, what goes wrong, and when; exact names>
 - evidence: <the path from trigger to damage, one `file:line` per step;
@@ -350,17 +365,17 @@ enforcement: <the enforcement line>
   `carries over` has no such line: fix it either way>
 
 ## Still open
-- L-01.4 · should-fix · <title> · `<file:line>`: from an earlier round,
+- L-01.4 · <title> · should-fix · `<file:line>`: from an earlier round,
   already in the ledger; fix it like one under To fix, from its entry there
 
 ## For a new issue
-### L-03.5 · should-fix · certain · <title>
+### L-03.5 · <title> · should-fix · certain
 - where, problem, evidence, fix, verify: <as under To fix>
 - not this change's: <the `file:line` at the base SHA that shows the same
   problem, and why the goal does not need it fixed>
 
 <then one line for each from an earlier round:>
-- L-01.5 · should-fix · <title> · `<file:line>`
+- L-01.5 · <title> · should-fix · `<file:line>`
 
 ## Not findings
 - <title> · `<file:line>` — <why it is not real>, so it is not "fixed"

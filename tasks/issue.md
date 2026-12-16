@@ -116,7 +116,7 @@ on, they have been told why and what it needs from them.
 
    Add a line for each assumption the plan made that the person never saw,
    for each thing deferred, and for each finding that belongs in a new issue:
-   `For a new issue: <title> (L-01.5)`. If the run stopped early, say where
+   `For a new issue: L-01.5 · <title>`. If the run stopped early, say where
    and what it needs, instead. Nothing else: everything is in the report.
 
 ## Asking the person
