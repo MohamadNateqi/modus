@@ -263,7 +263,9 @@ the person has the one-line message from step 10.
     anything else: `Goal not reached: <symptom> (L-03.2)`. If it has a
     **Rethink first**, add one line for it, since it is a decision only the
     person can make: `Rethink first: <title> (L-03.1); 2 findings are moot if
-    taken`.
+    taken`. If its **For a new issue** holds a blocker, add a line for each,
+    since nobody fixing this branch will fix it: `For a new issue, blocker:
+    <title> (L-03.5)`. The rest are only in the file.
 
     No summary, no counts, no findings in the chat; they are all in the file.
     Only when the review could not run at all — no diff, a question that
@@ -277,12 +279,16 @@ the person has the one-line message from step 10.
     Review finished: .modus/reviews/<branch>-<hash>/<NN>/review.md
     Ran: security (opus high), correctness (opus high) → synthesis (opus high)
     architect skipped: no structural change
-    Goal not reached: 1 · to fix: 1 blocker, 2 should-fix, 0 consider · rethink first: 1 · moot if taken: 2 · needs a decision: 1 · still open: 3
+    Goal not reached: 1 · to fix: 1 blocker, 2 should-fix, 0 consider · rethink first: 1 · moot if taken: 2 · needs a decision: 1 · still open: 3 · for a new issue: 1
     Read review.md and follow its "How to use this review".
     ```
 
     With nothing to fix and nothing waiting on a decision, the last two lines
-    become `Nothing to fix.`
+    become `Nothing to fix.`, followed by `For a new issue: 1` when there are
+    any.
+
+The run never opens an issue itself, whoever it is for: what it found under
+**For a new issue** is a suggestion to the person.
 
 ## Working alongside other sessions
 
@@ -348,8 +354,8 @@ Rebuild it by replaying them, in that order, into this table:
 ```
 
 - `id` never changes and is never reused.
-- `status` is one of `open`, `fixed`, `rejected`, `deferred`, or `duplicate`
-  (contract 8.1).
+- `status` is one of `open`, `fixed`, `rejected`, `deferred`, `separate`
+  or `duplicate` (contract 8.1).
 - `first` is the round that added it; `checked` is the highest round that
   looked at it, whose `round.md` holds the SHAs it was judged against.
 - `decided by` and `reason` come from the latest decision about it.
@@ -385,8 +391,8 @@ keeps finding nothing (contract 5.9):
 - 2026-10-22 · feature/order-export · round 01 · modus 0.1.0 · architect · sonnet · reported 2 · survived 0
 ```
 
-`survived` counts the role's findings that synthesis kept in New or Came
-back, counting a merged finding once for every role that raised it. A role
+`survived` counts the role's findings that synthesis kept anywhere in the
+result, counting a merged finding once for every role that raised it. A role
 that failed is recorded as `failed`, not as zero. History files are never
 edited; an older `.modus/history.md`, if there is one, is still read.
 
@@ -402,6 +408,13 @@ file, with the header and one line:
 
   ```markdown
   - finding L-01.3 · rejected · person · we validate this upstream
+  ```
+
+- about one under **For a new issue** — "I opened #140 for L-03.5" — so later
+  rounds stop listing it; `rejected` when the person does not want one:
+
+  ```markdown
+  - finding L-03.5 · deferred · person · opened as #140
   ```
 
 - wider than one finding — "on this branch, raw SQL in the migration is

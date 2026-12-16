@@ -101,7 +101,9 @@ Then read the round's `review.md`:
    commit as after an item (steps 3–5).
 3. **Needs a decision**, a goal gap someone would defer, and every finding
    reported not fixed or not reproduced → collect for the person.
-4. Run the next round.
+4. **For a new issue** → fix none of it; it is not part of the issue being
+   worked on. Carry it into the report for the person.
+5. Run the next round.
 
 **The loop stops** when a round leaves nothing to fix but what waits on the
 person, and that round is complete: its coverage line says complete, and its

@@ -72,6 +72,7 @@ this review** section is your instruction for that round:
 - Change only what a finding's `fix` names, keep its `do not change`, and
   confirm with its `verify`. A finding in a part the person has not decided
   on — **Rethink first**, **Needs a decision**, anything `moot if` — waits.
+  One under **For a new issue** is not fixed here at all.
 - A finding you judge wrong is not fixed and not argued with in code:
   report it as not fixed, with the reason and the `file:line` that shows
   it. The person decides (contract rule 9).

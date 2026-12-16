@@ -56,6 +56,11 @@ For each run:
 - **Wrong** — a finding that is not a real problem: any blocker or should-fix
   on a clean case, and on bug cases any finding you judge invalid.
 
+A finding under **For a new issue** says the change did not cause the
+problem. So the answer key's bug listed there is not caught, and a real older
+problem listed there is not wrong, on a clean case either. One that is not
+real, or that the change did cause, is wrong.
+
 Keep the two numbers apart, and average over the three runs. Record each
 evaluation in `results/<date>-<what changed>.md`, starting with the `modus`
 line from the runs' `round.md`, so every result names the version it

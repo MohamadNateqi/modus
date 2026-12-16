@@ -520,13 +520,22 @@ It:
      named in the run's closing message. It is not ranked against code
      bugs. Deferring it is a scope decision for the decider, never offered
      as a fix;
+   - **sets apart what belongs to another issue**: a real problem this
+     change did not cause, and whose fix the goal does not need, goes under
+     **For a new issue**, in full, as a suggestion to open one. It is not
+     mixed with the change's own findings, where it would read as work this
+     branch owes, and it does not keep a branch from being clean. Where the
+     code sits decides nothing: what the goal needs is a finding about this
+     change, in code it touched or not. modus never opens the issue; that is
+     the person's call;
    - **puts a better approach first**: a verified approach finding of
      should-fix or above goes at the top, under **Rethink first**, and every
      other finding in code that approach would replace is marked as moot if
      it is taken. Nothing is dropped: whether to change the approach is the
      decider's call, and the review does not stop for it;
 5. **ranks** by severity × confidence;
-6. **caps** the result (ten by default) and says how many were dropped;
+6. **caps** the result (ten by default, with findings for a new issue capped
+   apart) and says how many were dropped;
 7. **merges** the Covered lists, so gaps in what was examined are visible;
 8. **collects lessons** from every reviewer and shows them after the
    findings (section 8.3).
@@ -654,6 +663,7 @@ know what the earlier rounds found and what the decider decided.
   | **fixed** | checked that it really is fixed; reported again only if reintroduced |
   | **rejected** | not raised again unless the code gets worse; the reason is recorded |
   | **deferred** | not raised again on this branch; noted in the result |
+  | **separate** | belongs to another issue; one line under **For a new issue** until it is gone or the decider settles it |
   | **duplicate** | the same finding as another entry, reported by a round that ran alongside; follows that entry |
 
   The decider's status stands over any round's. When two rounds that ran
@@ -664,13 +674,16 @@ know what the earlier rounds found and what the decider decided.
   the decider: a person by default, or the agent the pattern names (rule 9).
   It is written into the ledger with the reason and who decided, so later
   rounds do not depend on anyone repeating it.
-- **Each round reads the ledger first.** Its result has three parts:
+- **Each round reads the ledger first.** Its result has four parts:
   - **New** — findings not in the ledger, in full (section 6.5);
   - **Came back** — fixed findings that were reintroduced, in full;
   - **Still open** — one line each, pointing at the ledger entry, not
-    repeated in full.
+    repeated in full;
+  - **For a new issue** — problems that are not this change's (section 6.6):
+    in full the first time, one line each after that.
 - **Adoption rate**: the share of findings marked fixed by the last review
-  round on a branch. It comes straight from the ledger. It measures whether
+  round on a branch, leaving out those marked separate, which the branch was
+  never asked to fix. It comes straight from the ledger. It measures whether
   findings were useful enough to act on, not whether they were correct; a
   finding can be fixed and still have been wrong. Correctness is measured by
   the calibration corpus (section 11). Nothing in modus sees the merge, so
@@ -843,7 +856,7 @@ modus is code and is tested like code.
     later fix back to the commit that caused it. The fix is the answer key:
     the review should find what it fixed;
   - **clean cases** — diffs that turned out fine. Any blocker or should-fix
-    reported on these is a wrong finding.
+    reported against the change on these is a wrong finding.
 
   A dozen bug cases and a few clean ones are worth more than any public
   benchmark.

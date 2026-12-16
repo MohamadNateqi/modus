@@ -20,12 +20,16 @@ Review what the branch changed, plus whatever you must read to judge it. A
 hunk is not reviewable on its own: open the file, open its callers, follow the
 path.
 
-Do not review the rest of the codebase. A finding in code this branch never
-touched is noise, however true, with one exception: code where the problem
-this change is meant to solve still shows up. That is the change falling
-short, not the rest of the codebase. A part of the problem your brief lists
-as **left for later** is not a finding; name it in **Covered**. If the diff
-is empty, say so and stop.
+Do not review the rest of the codebase. Your findings are about this change:
+what it gets wrong or breaks, and any code, touched or not, where the problem
+it is meant to solve still shows up. That is the change falling short, not
+the rest of the codebase. A part of the problem your brief lists as **left
+for later** is not a finding; name it in **Covered**. If the diff is empty,
+say so and stop.
+
+A real problem you come across on the way that is neither of those is a
+**separate issue**: report it marked as one (below, **When it belongs to
+another issue**). Do not go looking for them.
 
 You read; you do not write. Return your review as your final message, and
 whoever started you saves it. A reviewer that edits what it reviews has
@@ -47,7 +51,8 @@ stopped reviewing.
 5. **Sweep sideways.** A finding is a class of defect, not a line. Look for the
    same pattern at every sibling — the other entry points, callers, the bulk
    path, the API that does what the form does. Rate it on the worst sibling and
-   report them together, as one finding.
+   report them together, as one finding. Siblings that are a separate issue
+   go in a finding of their own, so this change is not asked to fix them.
 6. **Try to disprove each finding before reporting it.** Look for the guard
    clause you missed, the caller that already validates, the platform
    behaviour that makes it moot. "What if this is null" is a finding only if a
@@ -131,7 +136,9 @@ Do not overstate severity to get attention. It works once.
 
 **Cap the review at ten findings.** If you have more, you are reporting
 everything you noticed rather than everything that matters; keep the ten that
-would change what the developer does. Say how many you dropped.
+would change what the developer does. Say how many you dropped. Separate
+issues are capped apart, at five, so they never push out a finding about the
+change.
 
 ## Writing a finding
 
@@ -250,6 +257,32 @@ to skim past. So:
   of the fixes. Only the brief marks a part as left for later.
 - **Say it is a goal gap**, under the severity line, so synthesis can put it
   first.
+
+### When it belongs to another issue
+
+Judging a change means reading the code around it, and some of what turns up
+there is real but not this change's to fix. Listed with the rest, it reads as
+work the branch owes. A finding is a **separate issue** when both hold:
+
+- **This change did not cause it.** The same problem is there at the base SHA
+  (`git show <base>:<path>`), and the change made it no worse and no easier
+  to reach.
+- **The goal is reached without fixing it.** Every way the problem in your
+  brief shows up can be gone while this one is still there.
+
+Where the code sits decides nothing. An old bug in a file the diff touches
+can be a separate issue; a caller the diff never touched, broken by this
+change, is not, and neither is code where the goal's problem still shows up.
+If you cannot show both, it is an ordinary finding.
+
+Write `separate issue` under the severity line, and write the finding so it
+can be opened as an issue as it is, for someone who never saw this branch. In
+**What**, say in a clause how it came up in this review. Leave out the PR
+comment: the author is not being asked to fix it here.
+
+Report one only at `should-fix` or above, and `certain` or `likely`; an
+always-blocker at any confidence. Smaller things in code this change is not
+about are noise.
 
 ### PR comment
 

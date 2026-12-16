@@ -61,9 +61,9 @@ on, they have been told why and what it needs from them.
    **Commits are all the run does with git beyond reading.** It commits
    only to this branch, each commit one short line and nothing else: no
    body, no trailers such as `Co-Authored-By`, even where the tool running
-   it adds them by default. It never pushes, opens a pull request, tags,
-   comments on the issue, or touches the base branch or any other branch.
-   Whether and when the work leaves the machine is the person's call.
+   it adds them by default. It never pushes, opens a pull request or an
+   issue, tags, comments on the issue, or touches the base branch or any
+   other branch. Whether and when the work leaves the machine is the person's call.
 
 4. **Open the work folder:** `.modus/work/<name>-<hash>/`, named as
    `tasks/review.md` step 4 names a branch folder, so a branch's plan and
@@ -101,7 +101,9 @@ on, they have been told why and what it needs from them.
    built, against which criteria, how each was verified, what was not
    checked and why, the structural suggestions and what was decided for
    each, assumptions the plan made, what was deferred and where it is
-   recorded, the review rounds with their result files, and the commits.
+   recorded, what the reviews put under **For a new issue**, in full so each
+   can be opened as one, the review rounds with their result files, and the
+   commits.
 
 9. **Tell the person it is done**, in a few short lines (contract rule 10):
 
@@ -113,8 +115,9 @@ on, they have been told why and what it needs from them.
    ```
 
    Add a line for each assumption the plan made that the person never saw,
-   and for each thing deferred. If the run stopped early, say where and
-   what it needs, instead. Nothing else: everything is in the report.
+   for each thing deferred, and for each finding that belongs in a new issue:
+   `For a new issue: <title> (L-01.5)`. If the run stopped early, say where
+   and what it needs, instead. Nothing else: everything is in the report.
 
 ## Asking the person
 

@@ -82,7 +82,9 @@ optional; options, team setup and the config are in [adapters/](adapters/).
    If the change leaves part of its problem unsolved, that comes first,
    under **Goal not reached**, and is named in the chat. If the architect
    found a clearly better approach, it comes next, under **Rethink first**, with the findings that would go away if you take it
-   marked as such.
+   marked as such. Real problems that this change did not cause, and that
+   its goal does not need fixed, go in their own section, **For a new
+   issue**, written so you can open each as one.
 5. **Saves the round** in `.modus/reviews/<branch>/<NN>/`: `review.md` is the
    result, `intent.md` the texts it was judged against. The chat gets only
    the path and who ran.
@@ -122,7 +124,8 @@ Reviews use the map when the project has no `ARCHITECTURE.md`.
    and a better approach at once; conflicts, deferrals, findings it thinks
    are wrong and structural suggestions together, at the end.
 7. **Tells you it is done**: the branch, the last review, and the report in
-   `.modus/work/<branch>/`. It never pushes or opens a pull request.
+   `.modus/work/<branch>/`, with any problem the reviews found that belongs
+   in a new issue. It never pushes, or opens a pull request or an issue.
 
 Everything modus keeps in a project — its config, reviews (one folder per
 branch, a round per run), plans and the map — lives in `.modus/`, which is

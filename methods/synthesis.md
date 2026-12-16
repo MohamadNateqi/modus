@@ -31,12 +31,13 @@ not take a slot or cost a verification.
    a finding from that role and goes through the remaining steps.
 
    Keeping a dismissal is a claim about code, so it needs proof. Check the
-   reviewer's reason against the code and cite what confirms it: "moved
-   verbatim" or "older than this branch" needs the same code at the base SHA
-   (`git show <base>:<path>`); "no caller reaches it" needs the callers
-   traced, including the ones the pack principles say the project does not
-   own. If you cannot confirm the reason, the dismissal fails and the item
-   becomes a finding.
+   reviewer's reason against the code and cite what confirms it: "no caller
+   reaches it" needs the callers traced, including the ones the pack
+   principles say the project does not own. If you cannot confirm the
+   reason, the dismissal fails and the item becomes a finding. "Moved
+   verbatim" or "older than this branch" says whose problem it is, not that
+   there is none: a real problem dismissed only for that becomes a finding,
+   and step 7 decides where it goes.
 
    Checking only the project's own callers does not prove "no caller reaches
    it". Before keeping that reason, go through the callers the pack
@@ -53,6 +54,11 @@ not take a slot or cost a verification.
      what got worse;
    - matches an **open** entry → it goes under **Still open**, not New;
    - matches a **fixed** entry → it goes under **Came back**;
+   - matches a **separate** entry → one line under **For a new issue**, not
+     in full again. If this branch has since made it worse, or the goal turns
+     out to need it fixed, it is this change's after all: the entry becomes
+     **open**, and the finding goes in full, with its existing id, where an
+     ordinary one would;
    - matches a **duplicate** entry → treat it as the entry it duplicates;
    - matches a branch decision, listed under the ledger's table → drop it.
 
@@ -63,7 +69,10 @@ not take a slot or cost a verification.
 
    Then check every **open** ledger entry, and every entry whose notes show
    two rounds disagreeing, against the head SHA. Still there: **Still open**.
-   Gone: it becomes **fixed**.
+   Gone: it becomes **fixed**. Check every **separate** entry too. Gone: it
+   becomes **fixed**. Still there, though this branch has tried to fix it: it
+   becomes **open**, under **Still open**. Still there otherwise: its one
+   line under **For a new issue**.
 
    A finding in the code that fixed an earlier entry is about that fix: write
    `in the fix for L-02.1` under its severity line. If it survives step 5 and
@@ -97,16 +106,13 @@ not take a slot or cost a verification.
      finding is about what the change commits the project to, so "nothing
      calls it today" does not disprove it; show that nothing gets harder;
    - **missing context** — the pattern is how the rest of the codebase does
-     it, or the code was not changed by this diff. A pattern found elsewhere
-     answers a finding that the code is unusual; it does not answer one that
-     the pattern's reason does not hold where this diff copied it, which
-     stands or falls on that reason. "Not changed by this
-     diff" does not disprove a finding that the problem the change is meant
-     to solve still shows up there (`methods/reviewing.md`, Scope); a part
-     the round lists as left for later does. This never removes an
-     always-blocker (`methods/reviewing.md`) in a file the diff touches: it
-     stays in New, marked "older than this branch", with a ledger row. It is
-     never moved to a note outside the findings;
+     it, or the part is one the round lists as left for later. A pattern
+     found elsewhere answers a finding that the code is unusual; it does not
+     answer one that the pattern's reason does not hold where this diff
+     copied it, which stands or falls on that reason. Neither removes an
+     always-blocker (`methods/reviewing.md`). "Not changed by this diff"
+     disproves nothing: it helps decide where the finding goes (steps 6
+     and 7);
    - **preference** — another way, with no shown cost to this one. An
      approach finding survives only if its alternative exists where it
      cites, reaches the same goal under the same constraints, and avoids a
@@ -134,7 +140,27 @@ not take a slot or cost a verification.
    out of the fix and put it under **Needs a decision**: finish it here, or
    defer it — the person's call. Never present it as one of the fixes.
 
-7. **Rethink first.** An approach finding (`roles/architect.md`) that
+7. **For a new issue.** Put every other surviving finding to the two tests in
+   `methods/reviewing.md`, **When it belongs to another issue**, whether or
+   not its reviewer marked it: this change did not cause it or make it worse,
+   and the goal is reached without fixing it. One that passes both goes under
+   **For a new issue**, with its ledger id and the status **separate**. Cite
+   the same problem at the base SHA; without that citation, or in doubt on
+   either test, it stays with this change's findings. A reviewer's mark that
+   fails a test comes off, and the finding is an ordinary one.
+
+   - Keep one only at `should-fix` or above, and `certain` or `likely`; the
+     rest are counted under **Dropped**. An always-blocker is kept at any
+     confidence, and listed first.
+   - Write each so it can be opened as an issue as it is, with no PR comment.
+     A trade-off in its fix stays in its **Fix**: it is not this branch's
+     decision, so it never goes under **Needs a decision**.
+   - When a finding covers both this change's code and older siblings that
+     pass the tests, split it, and give each part its own id.
+   - An **open** entry from an earlier round that passes both tests moves
+     here too, as one line, and becomes **separate**.
+
+8. **Rethink first.** An approach finding (`roles/architect.md`) that
    survived step 5 at `should-fix` or `blocker` changes how the rest reads:
    if the author takes the alternative, part of this diff goes away, and the
    findings in it with it. Put it under **Rethink first**, not New. It keeps
@@ -152,11 +178,13 @@ not take a slot or cost a verification.
    and then every finding stands as it is. You do not decide whether the
    approach changes.
 
-8. **Rank** by severity, then confidence (`methods/reviewing.md`).
+9. **Rank** by severity, then confidence (`methods/reviewing.md`).
 
-9. **Cap** New and Came back together at ten. Count what was dropped.
+10. **Cap** New and Came back together at ten, and the findings in full under
+    **For a new issue** at five, counted apart. The second cap never drops an
+    always-blocker. Count what was dropped.
 
-10. **Merge the Covered lists.** Name what nobody examined, when it matters:
+11. **Merge the Covered lists.** Name what nobody examined, when it matters:
    "no reviewer looked at the migration path". Check the lists against
    `git diff --name-only <base> <head>`: a changed file that no role read in
    full, where its role applies, is a gap. Name it in the result's first
@@ -164,7 +192,7 @@ not take a slot or cost a verification.
    out, and why, in one line — including one the person left out that triage
    would have run.
 
-11. **Collect lessons** the reviewers reported, deduped. Most rounds have
+12. **Collect lessons** the reviewers reported, deduped. Most rounds have
     none.
 
 ## The result
@@ -197,7 +225,7 @@ follow-up. Each ends with:>
 ## New
 <findings in full, as methods/reviewing.md defines them; give each its new ledger id.
 Under a finding's severity line, add `moot if L-03.1 is taken` or `carries over`
-when step 7 marked it, and `in the fix for L-02.1` when step 3 did>
+when step 8 marked it, and `in the fix for L-02.1` when step 3 did>
 
 ## Came back
 <findings in full, with their existing ledger id>
@@ -205,9 +233,16 @@ when step 7 marked it, and `in the fix for L-02.1` when step 3 did>
 ## Still open
 - L-01.4 · should-fix · <title> · <file:line>
 
+## For a new issue
+Real, but not caused by this change or needed for its goal. Suggested: open an
+issue for each, rather than fixing it on this branch.
+<findings in full, with their new ledger id and no PR comment; then one line
+for each from an earlier round:>
+- L-01.5 · should-fix · <title> · <file:line>
+
 ## Dropped
-<n> by the cap, <n> by earlier decisions. Dropped by verification, one line
-each:
+<n> by the caps, <n> by earlier decisions, <n> too small for a new issue.
+Dropped by verification, one line each:
 - <role> · <title> · <file:line> — <why it is not real>
 
 
@@ -253,6 +288,9 @@ enforcement: <the enforcement line>
 - Nothing under **Rethink first** or **Needs a decision** is acted on. It
   waits for a person. A finding marked `moot if` waits with it: fixing code
   the person may decide to replace is wasted work.
+- Nothing under **For a new issue** is fixed on this branch. It is not part
+  of this change; pass it on to the person, who decides whether to open an
+  issue.
 - Report back by ledger id: fixed, not reproduced, or not fixed and why.
 
 ## Goal not reached
@@ -291,12 +329,21 @@ enforcement: <the enforcement line>
 - found by: <roles, with the models they ran on>
 - came back: <only for a finding that was fixed before and returned>
 - in the fix for: <L-02.1; only when step 3 marked it>
-- moot if: <L-03.1 is taken; only when step 7 marked it. A finding marked
+- moot if: <L-03.1 is taken; only when step 8 marked it. A finding marked
   `carries over` has no such line: fix it either way>
 
 ## Still open
 - L-01.4 · should-fix · <title> · `<file:line>`: from an earlier round,
   already in the ledger; fix it like one under To fix, from its entry there
+
+## For a new issue
+### L-03.5 · should-fix · certain · <title>
+- where, problem, evidence, fix, verify: <as under To fix>
+- not this change's: <the `file:line` at the base SHA that shows the same
+  problem, and why the goal does not need it fixed>
+
+<then one line for each from an earlier round:>
+- L-01.5 · should-fix · <title> · `<file:line>`
 
 ## Not findings
 - <title> · `<file:line>` — <why it is not real>, so it is not "fixed"
@@ -311,8 +358,8 @@ enforcement: <the enforcement line>
 **Came back** findings go under **To fix** with their existing id and the
 `came back` line. **Not findings** lists what verification dropped, so a
 fixing agent that notices the same thing knows it was judged and why. The
-counts dropped by the cap and by earlier decisions go on the `coverage` line
-when any were dropped.
+counts dropped by the caps, by earlier decisions and as too small for a new
+issue go on the `coverage` line when any were dropped.
 
 ## Ledger changes
 
@@ -322,14 +369,16 @@ round's `changes.md`:
 ```markdown
 ## Ledger changes
 - add L-03.1 · open · should-fix · <title> · <file:line>
+- add L-03.5 · separate · should-fix · <title> · <file:line>
 - L-01.4 · checked → 03
+- L-01.5 · open → separate
 - L-01.2 · fixed → open (came back)
 - L-02.1 · open → fixed
 - L-02.3 · duplicate of L-01.5
 ```
 
 A new id is `L-<this round>.<n>`, with `n` counting from 1 in the order the
-findings appear under New. It needs nothing from the ledger, so a round
+findings appear in the result. It needs nothing from the ledger, so a round
 running alongside this one can never hand out the same id.
 
 Never change a status the decider set
@@ -339,8 +388,8 @@ id.
 ## Role counts
 
 Last, one line per role, for the orchestrator's history file. `survived` is
-the role's findings kept in New or Came back; a merged finding counts for
-every role that raised it.
+the role's findings kept anywhere in the result, **For a new issue**
+included; a merged finding counts for every role that raised it.
 
 ```markdown
 ## Role counts
