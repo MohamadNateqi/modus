@@ -116,7 +116,12 @@ not take a slot or cost a verification.
    - **preference** — another way, with no shown cost to this one. An
      approach finding survives only if its alternative exists where it
      cites, reaches the same goal under the same constraints, and avoids a
-     cost this approach really has; check all three;
+     cost this approach really has; check all three. A missing capability
+     finding (`roles/architect.md`) proposes something that does not exist
+     yet, so that alone does not disprove it. It survives only if the
+     workarounds it cites are real, show the need that role asks for, and
+     one is this change's; the project owns the shared code; nothing there
+     already does the job; and existing callers keep working. Check all four;
    - **filler** — when one reviewer's findings are all nits by that role's
      own standard, the code is probably fine. Say so rather than passing them
      on. A low severity alone is not filler: most architect findings are

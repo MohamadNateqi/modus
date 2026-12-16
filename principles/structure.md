@@ -98,6 +98,23 @@ An internal detail — a storage format, a wire type, a framework object — tha
 shows up in several modules means changing it takes coordinated edits across
 all of them. Keep it behind the one module that owns it.
 
+## A workaround can mean a missing capability
+
+When shared code cannot do what a caller needs, the caller works around it:
+copies part of it, reaches into its internals, undoes its result, repeats its
+query. Each workaround depends on how the shared code works today, so a
+change there breaks callers nobody knew were tied to it, and the next caller
+with the same need writes another.
+
+Sometimes the shared code should grow instead, by the least that removes the
+workaround: a parameter or a method before a public hook, which others come
+to depend on. It pays when the need is shown by callers that exist, usually
+two or more, or by one whose workaround already costs something definite. A
+single harmless workaround is cheaper left alone, and an extension point
+added for callers who might come is an abstraction that has not earned its
+place. Code the project does not own cannot grow this way: a patched
+dependency loses the patch at its next update.
+
 ## Dependencies point one way
 
 A lower layer that reaches into a higher one, or two modules that depend on

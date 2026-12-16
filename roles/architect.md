@@ -53,7 +53,8 @@ in your brief:
   does not need? Do not answer from memory: before naming an alternative,
   find it — the existing function, the framework feature, the place the bad
   state is created — and cite it. An alternative you could not find in the
-  code or the project's dependencies is not a finding.
+  code or the project's dependencies is not a finding. The one exception is
+  a **missing capability** in shared code, below, which has its own tests.
 
   The goal is not yours to question. Whether it was reached, all of it, and
   the way it was reached, are.
@@ -82,6 +83,18 @@ Then, for what the change adds:
   answer from memory: for each name the diff adds, search the whole codebase
   at the head SHA (`git grep -n "<name>" <head>`) and list the names you
   searched in **Covered**.
+- **Missing capability** — does the change work around something shared code
+  cannot do: copy part of it, reach into its internals, undo its result,
+  repeat its query? Then weigh letting the shared code do it. Report it only
+  when all of these hold:
+  - the change adds or extends the workaround. Older ones count as evidence
+    of the need, but are not findings on their own;
+  - the project owns the shared code, not a dependency or the framework;
+  - you searched for an existing way to do it and found none. If there is
+    one, the finding is to use it (**Existing ways**);
+  - the need is real: two or more places work around the same gap, or this
+    one has a definite cost, such as copied logic that will drift, reliance
+    on internals, or a repeated query. Callers that might come do not count.
 - **Ownership** — does a second module now write state another owns, or keep
   a list in step by hand?
 - **New abstractions** — does each one have the users that justify it now?
@@ -111,6 +124,19 @@ say so and leave it out. When the change is already
 large, the fix may be to note it for a follow-up rather than redo it. Name
 the files or functions the alternative would replace, so findings in them
 can be marked as moot if it is taken.
+
+A missing capability finding cites each workaround and the place in the
+shared code that would grow, and compares, in this order: leaving the
+workaround, a new parameter or method, a public hook or other public surface.
+Take the first that is good enough; each later one costs more to keep. Say
+what the workaround costs to maintain, what the addition would cost, its
+proposed signature, which callers would use it, and what stays the same for
+the callers it has now. If leaving the workaround is good enough, there is no
+finding. It is `consider`, unless the workaround already causes a bug, or
+copies a rule that must stay in step, such as a permission or a price: then
+`should-fix`. When the addition is public surface, mark it `needs a decision`
+(`methods/reviewing.md`, Fix): the project has to keep it, so the person
+chooses.
 
 Most findings here are `should-fix` or `consider`. A `blocker` needs a broken
 contract or a layering break that will fail for real users. A bug fix that

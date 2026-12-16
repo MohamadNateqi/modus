@@ -243,7 +243,8 @@ The architect has two duties beyond planning:
 - to judge structure and approach, i.e. whether code belongs where it was
   put, whether an approach fits the codebase, and whether a clearly better
   way to reach the same goal exists, such as fixing a cause rather than
-  guarding a symptom;
+  guarding a symptom, or letting shared code do what its callers now work
+  around;
 - to decide on the **structural suggestions** writers report (section 6.4).
 
 When a pattern has no architect, as in solo, planning falls to the agent doing
