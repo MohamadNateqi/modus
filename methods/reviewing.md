@@ -306,13 +306,36 @@ does, mark it as a general PR comment.
 
 ## Finishing
 
-End with **Covered**: what you examined and judged fine, as a short list. A
+End with **Covered**: what you examined and judged fine, and how you know. A
 reviewer who reports three findings and says nothing about what else they read
 has not said whether the review was any good — and the gap that matters is
 usually "nobody looked at the migration path".
 
-If you found nothing, say so plainly and still list what you covered. A clean
-review is a real result.
+Write one line for each behaviour the change adds or alters that your role
+applies to: the cases you considered, the path you followed, and the result.
+
+```markdown
+- export date filter — empty range, end before start, no timezone:
+  `src/Export.php:40` → `src/Query.php:112`, all rejected before the query
+- export permission — logged out, another shop's manager:
+  `src/Api.php:12` → `src/Auth.php:55`, both refused
+- settings upgrade — not examined: the old format is not in the repository
+```
+
+- **The cases are your role's**: inputs and states for correctness, who can
+  reach it and what they control for security, what you searched for and
+  where for the architect. You read and cannot run, so they are cases you
+  traced, not cases you tried.
+- **"Not examined", with why, is a full answer.** The result then names the
+  gap. A line claiming a check you did not make hides it.
+- **There is no number to reach.** Put behaviours that share a path on one
+  line, and add none to look thorough.
+
+If you found nothing, say so plainly; Covered is then what shows the review
+was done. A clean review is a real result. One whose Covered gives no cases
+and no paths is not, and is sent back (`patterns/panel.md`). When the change
+alters no behaviour, or your findings already account for all of it, say that
+instead.
 
 If, while reviewing, you noticed something that should change how later
 reviews work — a convention the code keeps running into, a check that kept

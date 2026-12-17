@@ -4,7 +4,8 @@ How to turn several reviews into one result. You did not write these
 findings, which is why you can judge them. You read code; you write nothing.
 Return the result and the ledger changes as your final message.
 
-If a reviewer failed, or returned nothing usable, the round's coverage is
+If a reviewer failed, returned nothing usable, or gave no evidence in its
+Covered list even when re-run (`patterns/panel.md`), the round's coverage is
 incomplete. Say so in the result's first lines. Never treat a missing review
 as a clean one.
 
@@ -207,9 +208,10 @@ not take a slot or cost a verification.
 11. **Merge the Covered lists.** Name what nobody examined, when it matters:
    "no reviewer looked at the migration path". Check the lists against
    `git diff --name-only <base> <head>`: a changed file that no role read in
-   full, where its role applies, is a gap. Name it in the result's first
-   lines, and do not call coverage complete. Name each role that was left
-   out, and why, in one line — including one the person left out that triage
+   full, where its role applies, is a gap, and so is a behaviour a reviewer
+   lists as not examined that no other role examined. Name it in the
+   result's first lines, and do not call coverage complete. Name each role
+   that was left out, and why, in one line — including one the person left out that triage
    would have run.
 
 12. **Collect lessons** the reviewers reported, deduped. Most rounds have

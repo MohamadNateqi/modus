@@ -68,6 +68,23 @@ A reviewer that errors, times out or returns nothing usable has not reviewed.
 Its role is missing from the round: synthesis says so, and the round is
 incomplete, never clean. Re-run that role, or report the gap.
 
+A review whose **Covered** names no cases and cites no path
+(`methods/reviewing.md`, **Finishing**) has not shown that it reviewed
+anything: "checked the export code, looks fine" is a claim, not evidence. The
+orchestrator checks this as each review comes back. It checks only whether the
+evidence is there, never whether it is right; that is synthesis's job. A
+review that says the change alters no behaviour, or that its findings account
+for all of it, needs no more. Otherwise, when the evidence is missing:
+
+- re-run the role once, with the same brief and one added line: *a previous
+  review gave no evidence in Covered; give it as `methods/reviewing.md`
+  asks. Finding nothing is a valid result.* Never ask for more findings, and
+  never pass on a finding or a theory, its own or another reviewer's;
+- give synthesis both reviews, so no finding is lost, and save the second as
+  `<role>-2.md`;
+- if the second has none either, the role has failed and the round is
+  incomplete, whatever findings its reviews hold.
+
 ## Without separate agents
 
 If the harness cannot start separate agents, run each reviewer and then

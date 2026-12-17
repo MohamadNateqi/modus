@@ -238,7 +238,8 @@ the person has the one-line message from step 10.
 
 8. **Save the outputs** in the round folder, each with the header naming the
    agent whose words it holds:
-   - each reviewer's review as `<role>.md`;
+   - each reviewer's review as `<role>.md`, and a re-run's as `<role>-2.md`
+     (`patterns/panel.md`, **When a reviewer fails**);
    - the synthesis result as `review.md`;
    - the synthesis's **Ledger changes** and **Role counts** blocks, exactly as
      returned, as `changes.md`, with `finished: <UTC date and time>` as the

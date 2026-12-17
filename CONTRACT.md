@@ -503,6 +503,10 @@ part is short and plain.
   as a general PR comment if no changed line does.
 
 The review ends with a **Covered** list, and any lessons (section 8.3).
+Covered is evidence, not a claim: for each changed behaviour, the cases
+considered, the path followed and the result, or that it was not examined and
+why. A review without it is re-run once, then counts as failed, so one that
+shows no work never passes for a clean one.
 Details in `methods/reviewing.md`.
 
 ### 6.6 Review result (synthesis → person)
