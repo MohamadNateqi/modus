@@ -10,8 +10,8 @@
 // It fails closed: input it cannot parse is blocked, not waved through.
 
 const READ_PROGRAMS = new Set([
-  'git', 'ls', 'cat', 'head', 'tail', 'wc', 'grep', 'rg', 'sort', 'cut',
-  'pwd', 'echo', 'printf',
+  'git', 'ls', 'cat', 'head', 'tail', 'wc', 'grep', 'rg', 'cut', 'pwd',
+  'echo', 'printf',
 ]);
 
 const GIT_READ_SUBCOMMANDS = new Set([
@@ -22,9 +22,8 @@ const GIT_READ_SUBCOMMANDS = new Set([
 // Flags that turn an otherwise read-only program into one that writes files
 // or runs other programs.
 const WRITING_FLAGS = {
-  git: [/^--output/, /^-O/, /^--open-files-in-pager/, /^--ext-diff$/],
-  rg: [/^--pre/],
-  sort: [/^-o/, /^--output/],
+  git: [/^--output/, /^-O/, /^--op/, /^--ext-diff$/],
+  rg: [/^--pre/, /^--hostname-bin/],
 };
 
 function block(reason) {
@@ -44,10 +43,46 @@ function checkGit(args) {
   if (!GIT_READ_SUBCOMMANDS.has(sub)) {
     block(`git ${sub ?? ''} is not a read command.`);
   }
+  // `git grep -O<program>` opens the matches in a program, and -O can follow
+  // other short flags: `-lO<program>`.
+  const pager = sub === 'grep' && args.find((a) => /^-[^-]*O/.test(a));
+  if (pager) block(`git grep ${pager} can run programs.`);
+}
+
+// The checks below read the command as text, but the shell expands it before
+// running it: `git diff HEAD${IFS}--output=x` hides a flag from them. So
+// anything the shell would expand is refused. Single quotes stop expansion,
+// so a pattern such as '$order_id' is fine in them.
+function checkExpansion(command) {
+  let quote = null;
+  for (let i = 0; i < command.length; i += 1) {
+    const c = command[i];
+    if (quote === "'") {
+      if (c === "'") quote = null;
+    } else if (c === '\\') {
+      i += 1;
+    } else if (c === '$' && /[^\s|;&)"]/.test(command[i + 1] ?? ' ')) {
+      block('variables are not allowed; put a literal $ in single quotes.');
+    } else if (quote === '"') {
+      if (c === '"') quote = null;
+    } else if (c === '$' && command[i + 1] === '"') {
+      block('$"…" strings are not allowed.');
+    } else if (c === '"' || c === "'") {
+      quote = c;
+    } else if (c === '{' && /^\{[^}\s]*(,|\.\.)/.test(command.slice(i))) {
+      block('brace expansion is not allowed; quote the braces.');
+    } else if (c === '#' && /^$|[\s;|&]/.test(command[i - 1] ?? '')) {
+      // A quote inside a comment would throw off the tracking above.
+      block('comments are not allowed.');
+    }
+  }
+  if (quote) block('unclosed quote.');
 }
 
 function checkSegment(segment) {
-  const tokens = segment.trim().split(/\s+/).filter(Boolean);
+  // Without quotes and backslashes, as the shell passes them on: "--output=x"
+  // and \--output=x are the same flag as --output=x.
+  const tokens = segment.replace(/["'\\]/g, '').trim().split(/\s+/).filter(Boolean);
   if (tokens.length === 0) return;
   const [program, ...args] = tokens;
   if (!READ_PROGRAMS.has(program)) {
@@ -67,6 +102,7 @@ function check(command) {
   if (/[>`]|\$\(|<\(|(^|[^&])&($|[^&])/.test(cleaned)) {
     block('redirects, substitutions and background jobs are not allowed.');
   }
+  checkExpansion(cleaned);
   for (const segment of cleaned.split(/&&|\|\||[;|\n]/)) {
     checkSegment(segment);
   }

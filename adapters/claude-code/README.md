@@ -41,10 +41,10 @@ diff, and says so.
 
 | Contract rule | How |
 |---|---|
-| 4 — reviewers do not edit | **Enforced.** Reviewer and synthesis agents have only Read, Grep, Glob and Bash, and a `PreToolUse` hook lets Bash run read commands only (`git diff`, `git log`, `git show`, `grep`, …). Redirects, substitutions and writing flags such as `git diff --output` are blocked. |
+| 4 — reviewers do not edit | **Enforced.** Reviewer and synthesis agents have only Read, Grep, Glob and Bash, and a `PreToolUse` hook lets Bash run read commands only (`git diff`, `git log`, `git show`, `grep`, …). Redirects, substitutions, variables and writing flags such as `git diff --output` are blocked. |
 | 5 — measures run automatically | Not yet: measures come in stage 2. |
 | writers do not commit or push | **Instruction-only.** Writer agents have edit tools and a full shell, since they run tests; they are told to leave committing to the orchestrator, which commits on the issue's branch and never pushes. |
 
-The hook blocks more than it must — a `|` inside a quoted grep pattern, for
-example — and never less. To check it works after installing, ask a reviewer
-agent to run `echo test > x`; it should be refused.
+The hook errs on the side of blocking: it refuses a `|` inside a quoted grep
+pattern, for example, and a `$` outside single quotes. To check it works after
+installing, ask a reviewer agent to run `echo test > x`; it should be refused.
