@@ -96,7 +96,10 @@ not take a slot or cost a verification.
    Fix) goes there too, in full, with both options. It is verified in step 5
    like a New finding, gets a ledger id, and counts toward the cap. If its
    fix costs nothing worth weighing against the problem, take the mark off
-   and treat it as an ordinary finding. An always-blocker never goes there.
+   and treat it as an ordinary finding. A finding whose only fix is out of
+   proportion with the change (`methods/reviewing.md`, **Fix**) goes there
+   too, whether or not its reviewer marked it, unless it is a goal gap. An
+   always-blocker never goes there.
 
 5. **Verify.** Try to disprove each remaining New and Came back finding:
    open the code, look for the guard clause, the caller that already

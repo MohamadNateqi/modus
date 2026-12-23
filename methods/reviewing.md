@@ -243,6 +243,17 @@ only a cost someone could reasonably weigh against the problem: every fix
 costs something, and a mark on every finding means nothing gets fixed. Never
 mark an always-blocker.
 
+A fix out of proportion with the change has that kind of cost too: one that
+would change more code outside the diff than the diff itself changes. Look
+first for a fix inside the change, such as a guard in the new code instead of
+a rework of the code it calls; if one is enough, give that. If none is,
+unless the finding is a goal gap or an always-blocker, name both options:
+fix it on this branch, or open an issue for it and keep the branch to its
+goal. Write `needs a decision`. The finding is still this change's; only
+where it gets fixed is the person's call. Otherwise each fix reaches into
+code the change never meant to touch, and the next round reviews that code
+too.
+
 ### When the goal is not reached
 
 A finding that the problem this change exists to solve still shows up — a
@@ -272,7 +283,10 @@ work the branch owes. A finding is a **separate issue** when both hold:
 
 - **This change did not cause it.** The same problem is there at the base SHA
   (`git show <base>:<path>`), and the change made it no worse and no easier
-  to reach.
+  to reach. Worse means a path you can show: the change adds a new way to
+  reach the problem, or makes what it does when reached more damaging.
+  Editing the code around it, even in the same function, is not by itself
+  worse.
 - **The goal is reached without fixing it.** Every way the problem in your
   brief shows up can be gone while this one is still there. Judge by what
   the goal's source asks for, as for a goal gap.
