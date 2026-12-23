@@ -44,6 +44,12 @@ When the change adds a value — a status, a type, a newly accepted input —
 find every place that switches on it, filters by it or displays it, and read
 each one. They are usually outside the diff.
 
+When the change calls an existing function, open it and read each way it
+returns without acting. For each, find what else sets the state it reads.
+
+When the change adds or touches a setting that turns a feature off, find
+every place the feature acts, and what was created while it was on.
+
 Read the tests the change adds. Ask whether each could fail if the code were
 wrong; one that could not checks nothing, and is a finding.
 

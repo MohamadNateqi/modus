@@ -66,6 +66,14 @@ old code runs against the new schema, and new code against old data. A NOT
 NULL constraint on a column that already holds nulls fails on the first real
 database. A migration with no way back turns a bad deploy into lost data.
 
+## A switch turned off
+
+A setting that turns a feature off has to be read where the feature acts,
+not only where it is configured: the cron job, the queued job, the API path,
+the cached output. Things created while it was on, such as a scheduled event,
+a registered webhook or a pending job, keep acting after it is turned off
+unless something removes them or checks the setting again.
+
 ## Contracts
 
 A changed return type, a new exception, a null where there was none before, a
@@ -77,6 +85,15 @@ A new parameter type narrows what a function accepts. A value that used to
 pass through quietly now fails with a type error. That is a change in
 behaviour, even in a refactor that promises none, so every caller has to be
 checked, including the framework and the hooks that call it.
+
+## Calls that quietly do nothing
+
+An existing function called from new code brings its early returns with it:
+a guard against duplicates, a capability check, a flag, an "already done"
+marker. Each was written for the callers it had. The guard reads state that
+other code can set too, so a check that stops a duplicate also stops a real
+second run when another path set that state first, and the new caller
+reports success for work that never happened.
 
 ## Weakened checks
 
