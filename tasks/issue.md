@@ -101,9 +101,9 @@ on, they have been told why and what it needs from them.
    built, against which criteria, how each was verified, what was not
    checked and why, the structural suggestions and what was decided for
    each, assumptions the plan made, what was deferred and where it is
-   recorded, what the reviews put under **For a new issue**, in full so each
-   can be opened as one, the review rounds with their result files, and the
-   commits.
+   recorded, what the reviews put under **For a new issue**, in full and with
+   its issue text (`methods/synthesis.md`), so the person can paste each into
+   the tracker, the review rounds with their result files, and the commits.
 
 9. **Tell the person it is done**, in a few short lines (contract rule 10):
 

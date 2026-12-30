@@ -296,7 +296,7 @@ the person has the one-line message from step 10.
     Review finished: .modus/reviews/<branch>-<hash>/<NN>/review.md
     Ran: security (opus high), correctness (opus high) → synthesis (opus high)
     architect skipped: no structural change
-    Goal not reached: 1 · to fix: 1 blocker, 2 should-fix, 0 consider · rethink first: 1 · moot if taken: 2 · needs a decision: 1 · still open: 3 · for a new issue: 1
+    Goal not reached: 1 · to fix: 1 blocker, 3 should-fix (2 edge case), 0 consider · rethink first: 1 · moot if taken: 2 · needs a decision: 1 · still open: 3 · for a new issue: 1
     Read review.md and follow its "How to use this review".
     ```
 
@@ -305,7 +305,8 @@ the person has the one-line message from step 10.
     any.
 
 The run never opens an issue itself, whoever it is for: what it found under
-**For a new issue** is a suggestion to the person.
+**For a new issue** is a suggestion to the person, with a title and
+description ready to paste.
 
 ## Working alongside other sessions
 

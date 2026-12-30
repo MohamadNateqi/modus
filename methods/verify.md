@@ -1,8 +1,8 @@
 # Verifying
 
 How to show written work does what the plan says, by running things rather
-than reading them. A review reads code and stops at `likely`; this is where
-the evidence that comes from running it is gathered.
+than reading them. A review reads code and stops at `fairly sure`; this is
+where the evidence that comes from running it is gathered.
 
 ## What to run
 

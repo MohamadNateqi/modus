@@ -85,7 +85,9 @@ optional; options, team setup and the config are in [adapters/](adapters/).
    found a clearly better approach, it comes next, under **Rethink first**, with the findings that would go away if you take it
    marked as such. Real problems that this change did not cause, and that
    its goal does not need fixed, go in their own section, **For a new
-   issue**, written so you can open each as one.
+   issue**, each with a title and description to paste into a new issue.
+   Each problem says what triggers it, normal use, a specific setup or an
+   edge case, except security holes and structural findings.
 5. **Saves the round** in `.modus/reviews/<branch>/<NN>/`: `review.md` is the
    result, `intent.md` the texts it was judged against. The chat gets only
    the path and who ran.

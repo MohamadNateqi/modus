@@ -492,6 +492,9 @@ part is short and plain.
 
 - **Title, severity, confidence, citation.** In the review result the
   finding's ledger id comes before its title, everywhere it is named.
+- **Trigger** — what it takes to happen: normal use, a specific setup or an
+  edge case, then the condition. A security hole or a structural finding has
+  none. It never lowers a severity or drops a finding.
 - **What** — what the code does, then what goes wrong, in a sentence or two.
   No walkthrough.
 - **Replicate** — the steps or conditions to see it happen, or "not
@@ -532,18 +535,20 @@ It:
      as a fix;
    - **sets apart what belongs to another issue**: a real problem this
      change did not cause, and whose fix the goal does not need, goes under
-     **For a new issue**, in full, as a suggestion to open one. It is not
-     mixed with the change's own findings, where it would read as work this
-     branch owes, and it does not keep a branch from being clean. Where the
-     code sits decides nothing: what the goal needs is a finding about this
-     change, in code it touched or not. modus never opens the issue; that is
-     the person's call;
+     **For a new issue**, in full, as a suggestion to open one, with a short
+     title and description ready to paste. It is not mixed with the change's
+     own findings, where it would read as work this branch owes, and it does
+     not keep a branch from being clean. Where the code sits decides nothing:
+     what the goal needs is a finding about this change, in code it touched
+     or not. modus never opens the issue; that is the person's call;
    - **puts a better approach first**: a verified approach finding of
      should-fix or above goes at the top, under **Rethink first**, and every
      other finding in code that approach would replace is marked as moot if
      it is taken. Nothing is dropped: whether to change the approach is the
-     decider's call, and the review does not stop for it;
-5. **ranks** by severity × confidence;
+     decider's call, made with synthesis's suggestion beside it, and the
+     review does not stop for it;
+5. **ranks** by severity, then trigger, then confidence, so edge cases come
+   last within their severity;
 6. **caps** the result (ten by default, with findings for a new issue capped
    apart) and says how many were dropped;
 7. **merges** the Covered lists, so gaps in what was examined are visible;
@@ -685,7 +690,9 @@ know what the earlier rounds found and what the decider decided.
   It is written into the ledger with the reason and who decided, so later
   rounds do not depend on anyone repeating it.
 - **Each round reads the ledger first.** Its result has four parts:
-  - **New** — findings not in the ledger, in full (section 6.5);
+  - **New** — findings not in the ledger, in full (section 6.5), except a
+    `consider` that only code outside the project can trigger, which is one
+    line;
   - **Came back** — fixed findings that were reintroduced, in full;
   - **Still open** — one line each, pointing at the ledger entry, not
     repeated in full;

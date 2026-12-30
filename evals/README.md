@@ -52,7 +52,7 @@ files stay here, in modus, where the reviewer never looks.
 For each run:
 
 - **Caught** — bug cases: a New finding at the answer key's location
-  describing the same mechanism.
+  describing the same mechanism, in full or as one line.
 - **Wrong** — a finding that is not a real problem: any blocker or should-fix
   on a clean case, and on bug cases any finding you judge invalid.
 

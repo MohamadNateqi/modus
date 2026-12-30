@@ -44,8 +44,8 @@ not take a slot or cost a verification.
    it". Before keeping that reason, go through the callers the pack
    principles name — filters, hooks, framework callbacks, other plugins
    writing the same option — and ask whether any of them can pass the bad
-   value. If one can, the dismissal fails, however unlikely it seems; say how
-   likely it is in the finding's severity and confidence instead.
+   value. If one can, the dismissal fails, however unlikely it seems; say what
+   it takes in the finding's trigger label instead (`methods/reviewing.md`).
 
 3. **Filter against earlier rounds.** A finding matches a ledger entry when it
    has the same root cause in the same file or symbol; line numbers move
@@ -76,11 +76,13 @@ not take a slot or cost a verification.
    line under **For a new issue**.
 
    A finding in the code that fixed an earlier entry is about that fix: write
-   `in the fix for L-02.1` under its severity line. If it survives step 5 and
-   the ledger already holds a later entry in that same fix, the fix is being
+   `in the fix for L-02.1` under its severity line. If the ledger already
+   holds a later entry in that same fix, and at least one of this round's
+   findings in it survives step 5 at `should-fix` or above, the fix is being
    patched instead of questioned: put the approach under **Needs a
    decision** — keep patching it, or change it — citing every entry in it.
-   The original entry stays fixed.
+   When this round's are all `consider`, the fix is settling: list them as
+   ordinary findings and do not ask. The original entry stays fixed.
 
    Two rounds that ran at the same time may each have added the same finding
    under its own id. When two entries have the same root cause, keep the one
@@ -135,6 +137,11 @@ not take a slot or cost a verification.
    disproves it. A drop is a claim about code, held to the same rule as a
    finding: no citation, no drop.
 
+   Check the severity of what survives against the table in
+   `methods/reviewing.md`, and correct it if it is too low or too high. Steps
+   3 and 9 treat a `consider` more lightly, so a real bug rated too low would
+   be easy to miss.
+
 6. **Goal not reached.** Every surviving finding that the problem this
    change exists to solve still shows up, in a part the round does not list
    as left for later, goes under **Goal not reached**, whatever role raised
@@ -173,16 +180,18 @@ not take a slot or cost a verification.
    change's findings. A reviewer's mark that fails a test comes off, and the
    finding is an ordinary one.
 
-   - Keep one only at `should-fix` or above, and `certain` or `likely`; the
-     rest are counted under **Dropped**. An always-blocker is kept at any
+   - Keep one only at `should-fix` or above, and `certain` or `fairly sure`;
+     the rest are counted under **Dropped**. An always-blocker is kept at any
      confidence, and listed first.
-   - Write each so it can be opened as an issue as it is, with no PR comment.
-     A trade-off in its fix stays in its **Fix**: it is not this branch's
-     decision, so it never goes under **Needs a decision**.
+   - Write each in full, with no PR comment, and end it with its issue text
+     (below, **Issue text**). A trade-off in its fix stays in its **Fix**: it
+     is not this branch's decision, so it never goes under **Needs a
+     decision**.
    - When a finding covers both this change's code and older siblings that
      pass the tests, split it, and give each part its own id.
    - An **open** entry from an earlier round that passes both tests moves
-     here too, as one line, and becomes **separate**.
+     here too, as one line with its issue text under it, and becomes
+     **separate**.
 
 8. **Rethink first.** An approach finding (`roles/architect.md`) that
    survived step 5 at `should-fix` or `blocker` changes how the rest reads:
@@ -200,9 +209,22 @@ not take a slot or cost a verification.
    same entry point, the same missing check — mark it `carries over`
    instead. Drop and downgrade nothing: the decider may keep the approach,
    and then every finding stands as it is. You do not decide whether the
-   approach changes.
+   approach changes, but end the section with a short **Suggestion**, as in
+   step 4: switch or keep it, and why.
 
-9. **Rank** by severity, then confidence (`methods/reviewing.md`).
+9. **Rank** by severity, then trigger, then confidence
+   (`methods/reviewing.md`). Within a severity, `edge case` goes last and
+   `specific setup` before it; everything else, with no label or an unknown
+   trigger, ranks with `normal use`. Check each label against the path you
+   verified, and correct one that is wrong. Take it off a security hole.
+
+   **One line is enough** for a New `consider` finding about runtime
+   behaviour that nothing in the project triggers, only code outside it, such
+   as another plugin or a filter. Give its id, title, `file:line`, what would
+   trigger it, and the fix in a few words, after the findings in full. It
+   keeps its ledger row and counts toward the cap. Never shorten a structural
+   finding, which has no trigger by nature, or a security hole. One that
+   nothing at all can reach is not shortened but dropped (step 5).
 
 10. **Cap** New and Came back together at ten, and the findings in full under
     **For a new issue** at five, counted apart. The second cap never drops an
@@ -241,6 +263,7 @@ place. Reviewers hand findings over with a title alone; put the id in front:
 base <short SHA> · head <short SHA> · reviewers: security, correctness, architect
 intent from: given by the person, or: issue #123 · PR #130, or: the author's own account, no issue, or: inferred from the diff, gh not installed
 <one line on anything not checked, and the enforcement line if instruction-only>
+Goal not reached: 1 · to fix: 1 blocker, 3 should-fix (2 edge case), 0 consider · rethink first: 1 · needs a decision: 1 · still open: 3 · for a new issue: 1
 
 ## Goal not reached
 ### L-03.2 · <the symptom a user would see>
@@ -250,6 +273,7 @@ intent from: given by the person, or: issue #123 · PR #130, or: the author's ow
 ### L-03.1 · <title>
 <the rest of the approach finding, in full; then one line each:>
 If taken, moot: L-03.2, L-03.4 · carries over: L-03.3
+**Suggestion:** <switch now or keep it, and why, in a sentence or two>
 
 ## Needs a decision
 ### <id or ids> · <title>
@@ -263,7 +287,9 @@ follow-up. Each ends with:>
 ### L-03.3 · <title>
 <the rest of the finding, in full, as methods/reviewing.md defines it.
 Under a finding's severity line, add `moot if L-03.1 is taken` or `carries over`
-when step 8 marked it, and `in the fix for L-02.1` when step 3 did>
+when step 8 marked it, and `in the fix for L-02.1` when step 3 did. Then one
+line for each that step 9 shortens:>
+- L-03.6 · <title> · consider · <file:line> — only if <trigger>; fix: <a few words>
 
 ## Came back
 ### L-01.2 · <title>
@@ -276,8 +302,8 @@ when step 8 marked it, and `in the fix for L-02.1` when step 3 did>
 Real, but not caused by this change or needed for its goal. Suggested: open an
 issue for each, rather than fixing it on this branch.
 ### L-03.5 · <title>
-<the rest of the finding, in full, with no PR comment; then one line for each
-from an earlier round:>
+<the rest of the finding, in full, with no PR comment, then its issue text;
+after the last one, one line for each from an earlier round:>
 - L-01.5 · <title> · should-fix · <file:line>
 
 ## Dropped
@@ -292,6 +318,49 @@ Dropped by verification, one line each:
 ## Lessons
 <only if any>
 ```
+
+In the counts line, **to fix** is New and Came back together. After each
+severity, say how many are edge cases when any are. Leave out a part that is
+zero, except the three severities; with nothing in any part, write `Nothing
+to fix.` instead.
+
+## Issue text
+
+Each finding written in full under **For a new issue** ends with a title and
+a description the person can paste into the tracker, in both forms of the
+result. They go in separate blocks, because a tracker has a field for each:
+
+````markdown
+**Issue title**
+```
+Export fails when an order has no billing country
+```
+**Issue description**
+```
+Exporting orders stops with an error if any order has no billing country, so no file is created.
+
+To reproduce: create an order without a billing country, then run the export.
+
+Suggested fix: treat a missing country as empty in `Export::row()` (`src/Export.php:40`).
+```
+````
+
+- **Short:** the problem and who it affects, how to reproduce it or the
+  conditions it needs, and a suggested fix. A sentence or two each.
+- **Standing on its own,** for someone who never saw this branch or this
+  review: no finding ids, no severity, confidence or trigger labels, and no
+  mention of either. Cite only code that exists at the base SHA.
+- **One line per paragraph,** however long: trackers such as GitHub show every
+  line break in an issue.
+- **Fenced so it pastes whole:** when the description holds a code block of
+  its own, use a longer fence around it.
+- **For a security hole,** put this line above the title: `Report this
+  privately if the repository is public: an open issue shows the hole to
+  everyone.` Never put a secret's value in the text.
+
+An item that was already **separate** in an earlier round is one line with no
+issue text: the text is in that round's `review.md`. One that becomes
+**separate** this round has none yet, so write it now, under its line.
 
 ## The result, for an agent
 
@@ -340,13 +409,14 @@ enforcement: <the enforcement line>
 <then the same fields as To fix, below>
 
 ## Rethink first
-### L-03.1 · <title> · should-fix · likely
+### L-03.1 · <title> · should-fix · fairly sure
 - current approach: <what the change does, and where>
 - alternative: <what to do instead, with the `file:line` that shows it exists>
 - cost: <what the current approach costs that the alternative does not, and
   what switching would cost now>
 - replaces: <the files or functions the alternative would remove or rewrite>
 - if taken, moot: L-03.2, L-03.4 · carries over: L-03.3
+- suggestion: <switch now or keep it, and why; for the person, not to act on>
 
 ## Needs a decision
 ### <id or ids> · <title>
@@ -358,9 +428,12 @@ enforcement: <the enforcement line>
 - blocks: <ids in To fix that depend on this decision, or none>
 
 ## To fix
-### L-03.1 · <title> · should-fix · likely
+### L-03.1 · <title> · should-fix · fairly sure
 - where: `src/Export.php:40`; the same defect also at `src/Api.php:12`
 - problem: <what the code does, what goes wrong, and when; exact names>
+- trigger: <normal use | specific setup | edge case, and the condition; or
+  unknown, and what would settle it; left out for a security hole or a
+  structural finding>
 - evidence: <the path from trigger to damage, one `file:line` per step;
   what could not be established>
 - fix: <the change, in which function and file, precise enough to apply
@@ -374,17 +447,23 @@ enforcement: <the enforcement line>
 - moot if: <L-03.1 is taken; only when step 8 marked it. A finding marked
   `carries over` has no such line: fix it either way>
 
+<then one line for each that step 9 shortens, with any `moot if` or
+`in the fix for` mark at its end:>
+- L-03.6 · <title> · consider · `<file:line>` — only if <trigger>; fix: <the
+  change, and in which function>
+
 ## Still open
 - L-01.4 · <title> · should-fix · `<file:line>`: from an earlier round,
   already in the ledger; fix it like one under To fix, from its entry there
 
 ## For a new issue
 ### L-03.5 · <title> · should-fix · certain
-- where, problem, evidence, fix, verify: <as under To fix>
+- where, problem, trigger, evidence, fix, verify: <as under To fix>
 - not this change's: <the `file:line` at the base SHA that shows the same
   problem, and why the goal does not need it fixed>
+<then its issue text, for the person to paste>
 
-<then one line for each from an earlier round:>
+<after the last one, one line for each from an earlier round:>
 - L-01.5 · <title> · should-fix · `<file:line>`
 
 ## Not findings
