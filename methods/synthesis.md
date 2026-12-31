@@ -226,9 +226,24 @@ not take a slot or cost a verification.
    finding, which has no trigger by nature, or a security hole. One that
    nothing at all can reach is not shortened but dropped (step 5).
 
+   **Fixed by another finding.** Findings with different causes can still
+   fall to one fix. When the fix suggested for one would also remove another,
+   mark the other `likely fixed by L-03.1`, and list L-03.1 above it when
+   they share a section, whatever their severities. This covers **Goal not
+   reached**, New, Came back and **Still open**; the finding named is never
+   one that waits for a decision or belongs to a new issue.
+
+   Mark it only after following the other finding's path with that fix in
+   place and seeing it stop; being in the same file or function is not
+   enough. If the fix covers only part of it, leave the mark off. Name the
+   finding whose fix does the work, never one that is itself marked. Merge,
+   drop and downgrade nothing: a marked finding keeps its id, its severity
+   and its own fix, because L-03.1 may be rejected or fixed another way.
+
 10. **Cap** New and Came back together at ten, and the findings in full under
     **For a new issue** at five, counted apart. The second cap never drops an
-    always-blocker. Count what was dropped.
+    always-blocker, and the first never drops a finding that a kept one is
+    marked `likely fixed by`. Count what was dropped.
 
 11. **Merge the Covered lists.** Name what nobody examined, when it matters:
    "no reviewer looked at the migration path". Check the lists against
@@ -287,8 +302,9 @@ follow-up. Each ends with:>
 ### L-03.3 · <title>
 <the rest of the finding, in full, as methods/reviewing.md defines it.
 Under a finding's severity line, add `moot if L-03.1 is taken` or `carries over`
-when step 8 marked it, and `in the fix for L-02.1` when step 3 did. Then one
-line for each that step 9 shortens:>
+when step 8 marked it, `in the fix for L-02.1` when step 3 did, and `likely
+fixed by L-03.1` when step 9 did. Then one line for each that step 9 shortens,
+with any mark at its end:>
 - L-03.6 · <title> · consider · <file:line> — only if <trigger>; fix: <a few words>
 
 ## Came back
@@ -397,6 +413,10 @@ enforcement: <the enforcement line>
 - Nothing under **Rethink first** or **Needs a decision** is acted on. It
   waits for a person. A finding marked `moot if` waits with it: fixing code
   the person may decide to replace is wasted work.
+- For a finding marked `likely fixed by`, fix the one it names first, even
+  when that one is listed later. Then run the marked finding's `verify`:
+  apply its own `fix` only if the problem is still there, and otherwise
+  report it as fixed by the other.
 - Nothing under **For a new issue** is fixed on this branch. It is not part
   of this change; pass it on to the person, who decides whether to open an
   issue.
@@ -446,9 +466,11 @@ enforcement: <the enforcement line>
 - in the fix for: <L-02.1; only when step 3 marked it>
 - moot if: <L-03.1 is taken; only when step 8 marked it. A finding marked
   `carries over` has no such line: fix it either way>
+- likely fixed by: <L-03.1, and why its fix removes this one too; only when
+  step 9 marked it>
 
-<then one line for each that step 9 shortens, with any `moot if` or
-`in the fix for` mark at its end:>
+<then one line for each that step 9 shortens, with any `moot if`,
+`in the fix for` or `likely fixed by` mark at its end:>
 - L-03.6 · <title> · consider · `<file:line>` — only if <trigger>; fix: <the
   change, and in which function>
 
